@@ -83,6 +83,12 @@
       text-align: center;
     }
 
+    @media (max-width: 480px) {
+      .card {
+        padding: 25px 15px;
+      }
+    }
+
     /* Tag de Topo */
     .sister-tag {
       display: inline-block;
@@ -118,7 +124,8 @@
       border-radius: 4px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.1);
       transform: rotate(-2deg);
-      max-width: 280px;
+      max-width: 320px;
+      width: 100%;
       margin: 0 auto 35px;
       position: relative;
       transition: transform 0.3s ease;
@@ -143,10 +150,11 @@
     .hero-polaroid img {
       width: 100%;
       height: auto;
-      max-height: 320px;
+      max-height: 400px;
       object-fit: contain;
       background-color: #fafafa;
       border-radius: 2px;
+      display: block;
     }
 
     .hero-polaroid .caption {
@@ -188,17 +196,21 @@
 
     .polaroid-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
       margin-bottom: 35px;
     }
 
     .polaroid-item {
       background: #fff;
-      padding: 10px 10px 18px 10px;
+      padding: 10px 10px 15px 10px;
       border-radius: 4px;
       box-shadow: 0 6px 16px rgba(0,0,0,0.08);
       transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
     }
 
     /* Rotaciona alternadamente as polaroids */
@@ -214,10 +226,12 @@
 
     .polaroid-item img {
       width: 100%;
-      height: 160px;
+      height: auto;
+      max-height: 220px;
       object-fit: contain;
       background-color: #fafafa;
       border-radius: 2px;
+      display: block;
     }
 
     .polaroid-item span {
@@ -315,10 +329,10 @@
 
       <p class="section-title">Coisas que amo em você 💖</p>
       <div class="reasons-grid">
-        <div class="reason-card"><span></span> As risadas incontroláveis por besteira.</div>
-        <div class="reason-card"><span></span> Saber que posso contar com você pra tudo.</div>
-        <div class="reason-card"><span></span> O brilho e a energia positiva que você passa.</div>
-        <div class="reason-card"><span></span> Nossas conversas sobre absolutamente tudo.</div>
+        <div class="reason-card"><span>❤️</span> As risadas incontroláveis por besteira.</div>
+        <div class="reason-card"><span>🤝</span> Saber que posso contar com você pra tudo.</div>
+        <div class="reason-card"><span>✨</span> O brilho e a energia positiva que você passa.</div>
+        <div class="reason-card"><span>💬</span> Nossas conversas sobre absolutamente tudo.</div>
       </div>
 
       <p class="section-title">Nossas Memórias 📸</p>
