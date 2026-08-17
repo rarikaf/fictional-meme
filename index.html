@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para a Melhor Irmã do Mundo | Tatinha ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-cream: #fdfbf7;
+      --soft-pink: #f4e2de;
+      --accent-rose: #d9777f;
+      --deep-rose: #a8434d;
+      --warm-dark: #2c221e;
+      --card-bg: rgba(255, 255, 255, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #fdfbf7 0%, #f4e2de 50%, #eae0d5 100%);
+      color: var(--warm-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 15px;
+      overflow-x: hidden;
+    }
+
+    /* Animação suave de fundo */
+    .bg-decor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart-float {
+      position: absolute;
+      color: var(--accent-rose);
+      opacity: 0.15;
+      font-size: 1.8rem;
+      animation: floatSmooth 12s infinite linear;
+    }
+
+    @keyframes floatSmooth {
+      0% { transform: translateY(105vh) scale(0.8) rotate(0deg); }
+      100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); }
+    }
+
+    /* Container Principal */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      padding: 40px 30px;
+      box-shadow: 0 20px 40px rgba(44, 34, 30, 0.08);
+      text-align: center;
+    }
+
+    /* Tag de Topo */
+    .sister-tag {
+      display: inline-block;
+      background: var(--soft-pink);
+      color: var(--deep-rose);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 8px 18px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 3.8rem;
+      color: var(--deep-rose);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #665a55;
+      margin-bottom: 30px;
+    }
+
+    /* Foto Principal Estilo Polaroid */
+    .hero-polaroid {
+      background: #fff;
+      padding: 15px 15px 25px 15px;
+      border-radius: 4px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transform: rotate(-2deg);
+      max-width: 280px;
+      margin: 0 auto 35px;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-polaroid:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    /* Fita Adesiva Decorativa (Washi Tape) */
+    .hero-polaroid::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 35%;
+      width: 80px;
+      height: 25px;
+      background: rgba(217, 119, 127, 0.3);
+      transform: rotate(-4deg);
+    }
+
+    .hero-polaroid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    .hero-polaroid .caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      color: var(--warm-dark);
+      margin-top: 12px;
+    }
+
+    /* Carta Afetuosa */
+    .letter-box {
+      background: #fff;
+      border-left: 4px solid var(--accent-rose);
+      border-radius: 12px;
+      padding: 25px;
+      text-align: left;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #4a3e39;
+      margin-bottom: 35px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+
+    .letter-box p {
+      margin-bottom: 12px;
+    }
+
+    .letter-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Mural de Memórias / Galeria Polaroid */
+    .section-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2.2rem;
+      color: var(--deep-rose);
+      margin-bottom: 20px;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .polaroid-item {
+      background: #fff;
+      padding: 10px 10px 18px 10px;
+      border-radius: 4px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    /* Rotaciona alternadamente as polaroids */
+    .polaroid-item:nth-child(odd) { transform: rotate(2deg); }
+    .polaroid-item:nth-child(even) { transform: rotate(-2deg); }
+    .polaroid-item:nth-child(3n) { transform: rotate(3deg); }
+
+    .polaroid-item:hover {
+      transform: scale(1.08) rotate(0deg) !important;
+      z-index: 5;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .polaroid-item img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    .polaroid-item span {
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      display: block;
+      margin-top: 8px;
+      color: #555;
+    }
+
+    /* Razões pelas quais te amo */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 35px;
+      text-align: left;
+    }
+
+    @media (max-width: 480px) {
+      .reasons-grid { grid-template-columns: 1fr; }
+    }
+
+    .reason-card {
+      background: rgba(244, 226, 222, 0.5);
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reason-card span {
+      font-size: 1.3rem;
+    }
+
+    /* Botão Principal */
+    .btn-celebrate {
+      background: var(--deep-rose);
+      color: #fff;
+      border: none;
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(168, 67, 77, 0.3);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-celebrate:hover {
+      background: #8e363e;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(168, 67, 77, 0.4);
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 0.85rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-decor">
+    <div class="heart-float" style="left: 10%; animation-delay: 0s;">❤️</div>
+    <div class="heart-float" style="left: 30%; animation-delay: 3s;">✨</div>
+    <div class="heart-float" style="left: 70%; animation-delay: 6s;">❤️</div>
+    <div class="heart-float" style="left: 85%; animation-delay: 2s;">🌸</div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      
+      <span class="sister-tag">Minha Dupla & Minha Irmã </span>
+
+      <h1>Feliz Aniversário, Tatinha!</h1>
+      <p class="subtitle">Celebrando a pessoa que deixa minha vida mais leve e feliz.</p>
+
+      <div class="hero-polaroid">
+        <img src="1.jpeg" alt="Tatinha" />
+        <div class="caption">Minha pessoa favorita ❤️</div>
+      </div>
+
+      <div class="letter-box">
+        <p><strong>Tatinha,</strong></p>
+        <p>Ter você como irmã é ter a certeza de nunca estar sozinha no mundo. É ter uma parceira para dividir risadas do nada, conselhos sinceros e memórias que só a gente entende.</p>
+        <p>Obrigada por ser esse presente na minha vida. Que o seu novo ano venha recheado de conquistas, momentos inesquecíveis e toda a felicidade do mundo. Te amo demais! Minha tata.</p>
+      </div>
+
+      <p class="section-title">Coisas que amo em você 💖</p>
+      <div class="reasons-grid">
+        <div class="reason-card"><span></span> As risadas incontroláveis por besteira.</div>
+        <div class="reason-card"><span></span> Saber que posso contar com você pra tudo.</div>
+        <div class="reason-card"><span></span> O brilho e a energia positiva que você passa.</div>
+        <div class="reason-card"><span></span> Nossas conversas sobre absolutamente tudo.</div>
+      </div>
+
+      <p class="section-title">Nossas Memórias 📸</p>
+      <div class="polaroid-grid">
+        <div class="polaroid-item">
+          <img src="2.jpeg" alt="Memória 1">
+          <span>Sempre juntas</span>
+        </div>
+        <div class="polaroid-item">
+          <img src="3.jpeg" alt="Memória 2">
+          <span>Risadas salvas</span>
+        </div>
+        <div class="polaroid-item">
+          <img src="4.jpeg" alt="Memória 3">
+          <span>Melhores momentos</span>
+        </div>
+        <div class="polaroid-item">
+          <img src="5.jpeg" alt="Memória 4">
+          <span>Parceria pura</span>
+        </div>
+        <div class="polaroid-item">
+          <img src="6.jpeg" alt="Memória 5">
+          <span>Dias felizes</span>
+        </div>
+        <div class="polaroid-item">
+          <img src="7.jpeg" alt="Memória 6">
+          <span>Para a vida toda</span>
+        </div>
+      </div>
+
+      <button class="btn-celebrate" onclick="celebrar()">
+        <span>Celebrar o Dia da Tatinha!</span> 
+      </button>
+
+      <footer>
+        Feito com todo o amor de irmã ❤️
+      </footer>
+
+    </div>
+  </div>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const music = document.getElementById('bg-music');
+
+    function tentarTocarMusica() {
+      if (!music) return;
+      music.volume = 0.5;
+
+      // Tenta dar play com o som ativado
+      const playPromise = music.play();
+
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          // Tocou com sucesso imediatamente!
+        }).catch(() => {
+          // Se o navegador bloqueou, ativamos listeners globais para
+          // iniciar o áudio no PRIMEIRO toque/movimento/clique em QUALQUER lugar do site
+          const ativarAudioNoPrimeiroToque = () => {
+            music.play();
+            document.removeEventListener('click', ativarAudioNoPrimeiroToque);
+            document.removeEventListener('touchstart', ativarAudioNoPrimeiroToque);
+            document.removeEventListener('scroll', ativarAudioNoPrimeiroToque);
+            document.removeEventListener('keydown', ativarAudioNoPrimeiroToque);
+          };
+
+          document.addEventListener('click', ativarAudioNoPrimeiroToque);
+          document.addEventListener('touchstart', ativarAudioNoPrimeiroToque);
+          document.addEventListener('scroll', ativarAudioNoPrimeiroToque);
+          document.addEventListener('keydown', ativarAudioNoPrimeiroToque);
+        });
+      }
+    }
+
+    // Explosão de confetes em tons de rosa e dourado
+    function celebrar() {
+      // Disparo central
+      confetti({
+        particleCount: 80,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#d9777f', '#f4e2de', '#ffd700', '#ffffff']
+      });
+
+      // Chuva contínua das laterais
+      var duration = 2.5 * 1000;
+      var end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 2,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: ['#d9777f', '#f4e2de']
+        });
+        confetti({
+          particleCount: 2,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: ['#ffd700', '#ffffff']
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
+    }
+
+    // Tenta reproduzir imediatamente no carregamento da página
+    window.addEventListener('DOMContentLoaded', tentarTocarMusica);
+    window.addEventListener('load', () => {
+      tentarTocarMusica();
+      setTimeout(celebrar, 600);
+    });
+  </script>
+  
+</body>
+</html>
