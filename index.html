@@ -142,8 +142,10 @@
 
     .hero-polaroid img {
       width: 100%;
-      height: 260px;
-      object-fit: cover;
+      height: auto;
+      max-height: 320px;
+      object-fit: contain;
+      background-color: #fafafa;
       border-radius: 2px;
     }
 
@@ -212,8 +214,9 @@
 
     .polaroid-item img {
       width: 100%;
-      height: 140px;
-      object-fit: cover;
+      height: 160px;
+      object-fit: contain;
+      background-color: #fafafa;
       border-radius: 2px;
     }
 
@@ -368,15 +371,11 @@
       if (!music) return;
       music.volume = 0.5;
 
-      // Tenta dar play com o som ativado
       const playPromise = music.play();
 
       if (playPromise !== undefined) {
         playPromise.then(() => {
-          // Tocou com sucesso imediatamente!
         }).catch(() => {
-          // Se o navegador bloqueou, ativamos listeners globais para
-          // iniciar o áudio no PRIMEIRO toque/movimento/clique em QUALQUER lugar do site
           const ativarAudioNoPrimeiroToque = () => {
             music.play();
             document.removeEventListener('click', ativarAudioNoPrimeiroToque);
@@ -393,9 +392,7 @@
       }
     }
 
-    // Explosão de confetes em tons de rosa e dourado
     function celebrar() {
-      // Disparo central
       confetti({
         particleCount: 80,
         spread: 80,
@@ -403,7 +400,6 @@
         colors: ['#d9777f', '#f4e2de', '#ffd700', '#ffffff']
       });
 
-      // Chuva contínua das laterais
       var duration = 2.5 * 1000;
       var end = Date.now() + duration;
 
@@ -429,7 +425,6 @@
       }());
     }
 
-    // Tenta reproduzir imediatamente no carregamento da página
     window.addEventListener('DOMContentLoaded', tentarTocarMusica);
     window.addEventListener('load', () => {
       tentarTocarMusica();
